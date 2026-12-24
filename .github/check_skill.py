@@ -1,5 +1,6 @@
 """Validate the skill package without running a renderer or a model."""
 
+import ast
 import re
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -29,10 +30,8 @@ def validate_metadata():
     description = meta.get("description")
     check(isinstance(description, str) and 0 < len(description.strip()) <= 1024,
           "Missing or invalid skill description")
-    for topic in ("modeling", "surfaces", "integration", "motion", "contact"):
-        check(f"](references/{topic}.md)" in skill, f"缺少主题引用 {topic}")
-    for path in ("scripts/studio.py", "examples/side_table.py", "scripts/contact_probe.py", "tests/contact_probe_blender.py"):
-        compile(read(path), path, "exec")
+    for section in ("modeling", "surfaces", "lighting", "motion", "tools", "integration", "contact"):
+        check(f"](references/{section}.md)" in skill, f"Missing reference: {section}")
     check("MIT License" in read("LICENSE"), "MIT license missing")
     ui = yaml.safe_load(read("agents/openai.yaml"))["interface"]
     for field in ("display_name", "short_description", "default_prompt"):
@@ -57,7 +56,25 @@ def validate_links():
                   f"{doc.relative_to(ROOT)} has a broken local link: {url}")
 
 
+def validate_helpers():
+    tools = read("references/tools.md")
+    scripts = sorted((ROOT / "scripts").glob("*.py"))
+    for path in ("examples/studio_examples.py", "examples/side_table.py", "tests/contact_probe_blender.py"):
+        compile(read(path), path, "exec")
+    expected = {"studio.py", "forms.py", "inspect_model.py", "light_probe.py", "contact_probe.py"}
+    check({p.name for p in scripts} >= expected, "Missing modeling or inspection helper")
+    for script in scripts:
+        source = script.read_text(encoding="utf-8")
+        compile(source, str(script), "exec")
+        check(f"](../scripts/{script.name})" in tools, f"Undocumented helper: {script.name}")
+        check(not re.search(r"(?i)[a-z]:[\\/](?:users|program files|application)[\\/]", source),
+              f"Local machine path in {script.name}")
+    for snippet in re.findall(r"```python\n(.*?)\n```", tools, re.DOTALL):
+        ast.parse(snippet)
+
+
 if __name__ == "__main__":
     validate_metadata()
     validate_links()
+    validate_helpers()
     print("技能元数据、脚本语法、参考资料、本地链接和许可证检查通过。")

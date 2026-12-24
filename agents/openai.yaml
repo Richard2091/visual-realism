@@ -1,4 +1,4 @@
 interface:
   display_name: "现实感"
-  short_description: "从描述或参考图制作写实三维模型，生成多角度预览，检查材质、接触和实拍合成"
-  default_prompt: "用 $visual-realism 根据我的描述或参考图制作可编辑的写实模型。先核对比例与支撑，再完成材质、布光和多角度试渲染，检查画面后交付。"
+  short_description: "从一句描述开始写实建模，检查结构、材质、场景光影和镜头表现"
+  default_prompt: "用 $visual-realism 根据我的描述或参考图制作可编辑的写实三维模型，先看比例和结构，再完善材质与灯光，交付模型和效果图。"
