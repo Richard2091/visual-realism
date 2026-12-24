@@ -1,0 +1,4 @@
+interface:
+  display_name: "现实感"
+  short_description: "校准三维模型、场景与镜头的材质、反光、磨损、接触和光影表现"
+  default_prompt: "用 $visual-realism 检查这份模型或画面，找出最影响真实感的地方，按当前工具给出调整方法和验证步骤。"

@@ -1,0 +1,17 @@
+# Local workspace and validation tools
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+
+# Local scenes and render output
+*.blend
+*.blend[0-9]*
+*.glb
+*.exr
+renders/
