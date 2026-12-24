@@ -3,13 +3,29 @@
 [![技能检查](https://github.com/Richard2091/visual-realism/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Richard2091/visual-realism/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**让 AI 帮你说清楚一张图哪里显假、先改什么、怎样确认改对了。** `$visual-realism` 适用于三维模型、渲染图、照片和视频，可配合 Sculta、Blender 和其他 PBR 工具使用。
+**说出你想做的物件，拿到能继续编辑的三维模型和多角度试渲染。** `$visual-realism` 也能根据已有图片、模型或视频找出影响真实感的原因。制作示例需要 Blender，已在 4.5.18 LTS 上实测。无需其他技能、外部贴图或会员服务。
 
-比如，椅脚和地面之间有一道亮缝。先从侧面查椅脚是否真的落地。如果几何已经接触，再检查阴影。这样可以避免把椅脚埋进地板，或用一圈黑色遮住问题。
+![青瓷碗、胡桃木音箱和圆几的同机位灰模、成品及复核视角](examples/showcase.jpg)
+
+从左到右为同机位灰模、成品主视角与复核视角。三组图片均由随附脚本在 Cycles 中渲染。
+
+## 第一次使用
+
+下载分享包后解压，将包含 `SKILL.md` 的整个 `visual-realism` 文件夹放进助手的技能目录。已安装同名版本时先备份，避免重复安装。若用 Codex，可放在用户目录下的 `.agents/skills/`。新开会话，输入下面任意一句。能运行 Blender 的助手可直接完成制作。
+
+> 用 $visual-realism 做一只薄金边青瓷碗，给我可编辑工程、灰模和两张不同角度的成品图。
+
+> 用 $visual-realism 做一个白橡木圆几，直径 46 厘米，高 49 厘米，三条深绿金属腿。先看一张小图，检查桌腿有没有被挡住，再出成品。
+
+> 用 $visual-realism 按这张照片做一盏磨砂玻璃台灯。底座宽 18 厘米，其他尺寸按照片估算，保留灯罩的厚度，给我可编辑模型和开关灯对照。
+
+只给物件名称也可以。推荐再补充大致尺寸、主要材料和一个希望看清的细节。碗和音箱有现成生成器，圆几提供自定义代码示例。其他对象由助手根据描述编写或操作建模工具。复杂生物、机械内部和制造图需要具体参照与专门验证。
+
+没有助手也可以用 Blender 后台命令生成三个示例，或导入自己的静态 GLB 自动试拍。详见[快速建模与命令](references/modeling.md)。
 
 [技能指令](SKILL.md) · [诊断示例](examples/diagnosis.md) · [表面与工具对照](references/surfaces.md) · [参与贡献](CONTRIBUTING.md)
 
-## 快速开始
+## 通过 Git 安装
 
 使用支持 Agent Skills 的助手。以 Codex 为例，在 PowerShell、macOS 或 Linux 终端中运行以下命令，安装到当前用户的技能目录。需要 Git。
 
@@ -60,11 +76,17 @@ git clone https://github.com/Richard2091/visual-realism.git .agents/skills/visua
 
 **只做诊断**时，技能提供检查顺序和调整建议。看图或分析视频需要助手能读取相应素材。仅请求改尺寸、转格式或保留风格化外观时，技能会保留原有视觉设计。
 
-**需要修改工程**时，请提供可编辑文件、允许修改的部分和交付要求。执行改动需要助手能访问对应工具。技能本身是 Markdown 指令和参考资料，使用时无需安装 Python，也不包含渲染器、模型、贴图或自动评分程序。
+**需要修改工程**时，请提供可编辑文件、允许修改的部分和交付要求。执行改动需要助手能访问对应工具。日常诊断直接使用文字指引。可选的平面接触测量使用 Blender 内置 Python，无需额外安装依赖。技能不包含渲染器、模型、贴图或自动评分程序。
 
 > 用 $visual-realism 检查从 Sculta 导出的 GLB。在 Blender 里核对材质槽和粗糙度，保留外形与装配尺寸。另存修改版，用同一机位和另一种光照分别复核。
 
-如果还需要从图纸或文字开始建模，可搭配独立的 [Sculta 与 Blender 三维建模技能](https://github.com/Richard2091/sculta-blender-scene-skill)。模型交接、材质通道与跨工具验证方法见[表面与工具对照](references/surfaces.md)。
+如需使用 Sculta 从图纸建立参数化结构，可搭配独立的 [Sculta 与 Blender 三维建模技能](https://github.com/Richard2091/sculta-blender-scene-skill)。模型交接、材质通道与跨工具验证方法见[表面与工具对照](references/surfaces.md)。
+
+## 实拍与动态镜头
+
+> 用 $visual-realism 检查这段桌面合成。保留光点汇聚和模型变色的设计。分别判断物体是否真的落地、是否在运镜时打滑。能测量的列出依据，仅能推测的给出下一步对照。
+
+对于这个问题，先量工程中物体到桌面的距离，再用底片中的同平面参照检查合成后的支点。只有成片时可从遮挡、投影和相对运动开始，缺少工程就不推断毫米读数。见[实测案例](examples/diagnosis.md)。
 
 ## 项目文件
 
@@ -72,7 +94,15 @@ git clone https://github.com/Richard2091/visual-realism.git .agents/skills/visua
 | --- | --- |
 | [SKILL.md](SKILL.md) | 触发条件、六项检查和交付要求 |
 | [agents/openai.yaml](agents/openai.yaml) | 界面名称、简短说明和默认提示词 |
+| [references/modeling.md](references/modeling.md) | 从描述、参考图或已有模型开始制作 |
+| [scripts/studio.py](scripts/studio.py) | 生成青瓷碗、音箱，或导入 GLB 并试拍 |
+| [examples/side_table.py](examples/side_table.py) | 可独立修改尺寸、支架与材质的圆几示例 |
 | [references/surfaces.md](references/surfaces.md) | PBR、Sculta、Blender 与 glTF 的检查方法 |
+| [references/integration.md](references/integration.md) | 实拍相机、承影、边缘、色彩与高斯场景 |
+| [references/motion.md](references/motion.md) | 运镜、动作、跨帧稳定性与成片验收 |
+| [references/contact.md](references/contact.md) | 平面测量的用法、方向、单位与适用范围 |
+| [scripts/contact_probe.py](scripts/contact_probe.py) | 在 Blender 后台测量求值网格与承托面之间的距离 |
+| [tests/contact_probe_blender.py](tests/contact_probe_blender.py) | 无需外部工程的测量回归测试 |
 | [examples/diagnosis.md](examples/diagnosis.md) | 从用户请求到验证步骤的案例 |
 
 遇到问题可以[提交 Issue](https://github.com/Richard2091/visual-realism/issues)。提交前请移除私人路径、客户资料和未经授权的素材。
